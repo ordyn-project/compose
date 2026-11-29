@@ -288,6 +288,12 @@ services:
   pdf-renderer:
     image: docker.hank-it.com/ordyn/pdf-renderer:${API_TAG:-stable}
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     networks:
       - default
     labels:
