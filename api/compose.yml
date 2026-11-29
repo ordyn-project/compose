@@ -251,6 +251,12 @@ services:
   package-analyzer:
     image: docker.hank-it.com/ordyn/package-analyzer:${API_TAG:-stable}
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     environment:
       PACKAGE_ANALYZER_MAX_INPUT_BYTES: "${PACKAGE_ANALYZER_MAX_INPUT_BYTES:-16106127360}"
       PACKAGE_ANALYZER_REQUEST_DEADLINE_SECONDS: "${PACKAGE_ANALYZER_REQUEST_DEADLINE_SECONDS:-1260}"
