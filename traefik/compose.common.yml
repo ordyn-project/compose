@@ -1,10 +1,9 @@
-name: ordyn-traefik
-
 services:
   traefik:
     image: traefik:${TRAEFIK_TAG:-v3}
     restart: always
-    command:
+    entrypoint:
+      - traefik
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--providers.docker.network=${FRONTEND_NETWORK_NAME:-frontend}"
@@ -14,11 +13,6 @@ services:
       - "--entrypoints.websecure.address=:443"
       - "--entrypoints.websecure.transport.respondingtimeouts.readtimeout=${TRAEFIK_READ_TIMEOUT:-10m}"
       - "--entrypoints.websecure.http.tls=true"
-      - "--entrypoints.websecure.http.tls.certresolver=lets-encrypt"
-      - "--certificatesresolvers.lets-encrypt.acme.email=${TRAEFIK_ACME_EMAIL:-}"
-      - "--certificatesresolvers.lets-encrypt.acme.storage=/letsencrypt/acme.json"
-      - "--certificatesresolvers.lets-encrypt.acme.httpchallenge=true"
-      - "--certificatesresolvers.lets-encrypt.acme.httpchallenge.entrypoint=web"
       - "--api.dashboard=false"
       - "--log.level=${TRAEFIK_LOG_LEVEL:-INFO}"
       - "--accesslog=true"
@@ -26,16 +20,8 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - "${LETSENCRYPT_DATA_DIR:-letsencrypt}:/letsencrypt"
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
       - frontend
-
-volumes:
-  letsencrypt:
-
-networks:
-  frontend:
-    name: ${FRONTEND_NETWORK_NAME:-frontend}
