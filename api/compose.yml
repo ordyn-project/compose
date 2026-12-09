@@ -157,7 +157,7 @@ services:
 
   clamav:
     image: clamav/clamav:${CLAMAV_TAG:-1.5.2_base}
-    restart: unless-stopped
+    restart: always
     labels:
       - "com.ordyn.role=dependency"
       - "traefik.enable=false"
@@ -174,7 +174,7 @@ services:
 
   redis:
     image: redis:${REDIS_TAG:-8-alpine}
-    restart: unless-stopped
+    restart: always
     labels:
       - "com.ordyn.role=dependency"
       - "traefik.enable=false"
@@ -194,7 +194,7 @@ services:
   database:
     entrypoint: ["sh", "/usr/local/bin/ordyn-postgres-logs"]
     image: postgres:${POSTGRES_TAG:-18-alpine}
-    restart: unless-stopped
+    restart: always
     labels:
       - "com.ordyn.role=dependency"
       - "traefik.enable=false"
@@ -220,7 +220,7 @@ services:
 
   websockets:
     image: quay.io/soketi/soketi:${WEBSOCKET_TAG:-1.6-16-alpine}
-    restart: unless-stopped
+    restart: always
     environment:
       SOKETI_DEBUG: '0'
       SOKETI_DEFAULT_APP_ID: ${WEBSOCKET_APP_ID}
@@ -245,7 +245,7 @@ services:
 
   package-analyzer:
     image: docker.hank-it.com/ordyn/package-analyzer:${API_TAG:-stable}
-    restart: unless-stopped
+    restart: always
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).read()"]
       interval: 30s
@@ -282,7 +282,7 @@ services:
 
   pdf-renderer:
     image: docker.hank-it.com/ordyn/pdf-renderer:${API_TAG:-stable}
-    restart: unless-stopped
+    restart: always
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).read()"]
       interval: 30s
