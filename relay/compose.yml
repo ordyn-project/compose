@@ -33,7 +33,7 @@ services:
 
   redis:
     image: redis:${REDIS_TAG:-8-alpine}
-    restart: unless-stopped
+    restart: always
     labels:
       - "traefik.enable=false"
     command:
