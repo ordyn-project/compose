@@ -2,7 +2,7 @@ name: ordyn-telematik
 
 services:
   telematik:
-    image: docker.hank-it.com/ordyn/telematik:${TELEMATIK_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/telematik:${TELEMATIK_TAG:-stable}
     restart: always
     init: true
     env_file:

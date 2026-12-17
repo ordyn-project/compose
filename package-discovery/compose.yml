@@ -2,7 +2,7 @@ name: ordyn-package-discovery
 
 services:
   package-discovery:
-    image: docker.hank-it.com/ordyn/package-discovery:${PACKAGE_DISCOVERY_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/package-discovery:${PACKAGE_DISCOVERY_TAG:-stable}
     environment:
       ORDYN_BROWSER_WORKERS: ${ORDYN_BROWSER_WORKERS:-http://browser-worker:8080}
     depends_on:
@@ -25,7 +25,7 @@ services:
       start_period: 10s
 
   browser-worker:
-    image: docker.hank-it.com/ordyn/browser-worker:${PACKAGE_DISCOVERY_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/browser-worker:${PACKAGE_DISCOVERY_TAG:-stable}
     restart: always
     init: true
     environment:

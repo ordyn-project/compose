@@ -2,7 +2,7 @@ name: ordyn-snmp
 
 services:
   snmp:
-    image: docker.hank-it.com/ordyn/snmp:${SNMP_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/snmp:${SNMP_TAG:-stable}
     restart: always
     init: true
     env_file:

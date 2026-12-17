@@ -2,7 +2,7 @@ name: ordyn-cache
 
 services:
   cache:
-    image: docker.hank-it.com/ordyn/cache:${CACHE_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/cache:${CACHE_TAG:-stable}
     restart: always
     init: true
     env_file:

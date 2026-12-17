@@ -2,7 +2,7 @@ name: ordyn-net
 
 services:
   net:
-    image: docker.hank-it.com/ordyn/net:${NET_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/net:${NET_TAG:-stable}
     container_name: ordyn-net
     restart: always
     init: true

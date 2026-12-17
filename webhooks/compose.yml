@@ -2,7 +2,7 @@ name: ordyn-webhooks
 
 services:
   webhooks:
-    image: docker.hank-it.com/ordyn/webhooks:${WEBHOOKS_TAG:-stable}
+    image: docker.hank-it.com/${ORDYN_REGISTRY_PROJECT:-ordyn}/webhooks:${WEBHOOKS_TAG:-stable}
     restart: always
     init: true
     env_file:
